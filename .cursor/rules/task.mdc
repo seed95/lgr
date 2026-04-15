@@ -1,0 +1,117 @@
+---
+description: Before implementing code changes, create a task plan in the tasks/ directory for user approval
+alwaysApply: false
+---
+# Task Planning Before Implementation
+
+Before implementing any code changes, you MUST create a task plan and get approval.
+
+## Workflow
+
+### Step 0: Clarify Ambiguity (Required)
+
+Before creating a task plan, always check whether the user's request is clear and unambiguous.
+
+- If there is **any ambiguity** about requirements, scope, or expected behavior:
+  - Ask the user **specific clarifying questions**
+  - **Do NOT** create a task file until all blocking ambiguities are resolved
+- Only proceed once the request is sufficiently clear to perform a focused investigation.
+
+### Step 1: Investigate First (Required)
+
+Before creating a task plan, do enough investigation in the codebase to eliminate "unknowns" that would otherwise show up as task checklist items.
+
+- You MAY:
+  - Search/read relevant files to understand current behavior
+  - Identify the exact functions/structs/flows that will be changed
+  - Determine expected behavior and edge cases from existing patterns/tests
+- You MUST:
+  - Keep investigation work out of the task file
+  - Avoid task checklist items like "inventory X", "identify where Y happens", "confirm which fields are Z", etc.
+- Output of investigation should be used to produce a concrete, actionable implementation plan.
+
+### Step 2: Create Task Plan
+
+When asked to implement a feature, fix, or make code changes, and the request is clear:
+
+1. Create a markdown file in `tasks/` directory
+2. Use kebab-case naming: `tasks/<task-name>.md`
+3. Document only implementation steps as a checklist (no research/investigation steps)
+
+### Step 3: Wait for Approval
+
+- Do NOT start implementation until the user approves
+- If the user requests changes, update the task file accordingly
+
+### Step 4: Implement
+
+- Only after explicit approval (e.g., "start", "proceed", "implement", "go ahead")
+- Follow the steps in order
+- Update checkboxes as you complete each step
+
+## Task File Format
+
+```markdown
+# Task: <Brief description>
+
+## Context
+
+<1-2 sentences explaining the problem or goal>
+
+## Implementation Steps
+
+- [ ] 1. <First step>
+- [ ] 2. <Second step>
+- [ ] 3. <Third step>
+...
+
+## Files to Modify
+
+- `path/to/file.go` - <what changes>
+- `path/to/another.go` - <what changes>
+
+## Notes (optional)
+
+<Any important considerations, edge cases, or dependencies>
+```
+
+## Example
+
+```markdown
+# Task: Add retry logic to HTTP fetcher
+
+## Context
+
+The HTTP fetcher fails silently on transient network errors. We need retry logic with exponential backoff.
+
+## Implementation Steps
+
+- [ ] 1. Add retry configuration to config struct
+- [ ] 2. Implement retry wrapper function with exponential backoff
+- [ ] 3. Integrate retry logic into fetcher.go
+- [ ] 4. Add tests for retry behavior
+
+## Files to Modify
+
+- `src/config/config.go` - Add RetryConfig struct
+- `src/fetcher/fetcher.go` - Add retry wrapper and integrate
+- `src/fetcher/fetcher_test.go` - Add retry tests
+```
+
+## Skip Task Planning For
+
+- Simple questions or explanations (no code changes)
+- Single-line fixes (typos, obvious bugs)
+- Running commands the user explicitly requested
+- Reading/exploring code without modifications
+
+## Triggers
+
+Create a task plan when the user asks to:
+
+- Implement a feature
+- Add functionality  
+- Refactor code
+- Fix non-trivial bugs
+- Make architectural changes
+- Update multiple files

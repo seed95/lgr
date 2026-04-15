@@ -1,0 +1,10 @@
+---
+description: General behavioral notes for the AI assistant
+globs: **/*
+alwaysApply: true
+---
+# AI Behavioral Notes
+
+This rule contains general notes and constraints for AI behavior in this project.
+
+- Always use type `any` instead of `interface{}`
